@@ -13,45 +13,60 @@
 #include "../HAL/KEYPAD/keypad_init.h"
 
 #include "Login_System/LOG_Init.h"
+#include "Login_System/interface.h"
 
 #define F_CPU 16000000UL
 #include <util/delay.h>
 
 #define delay(x)	(_delay_ms(x));
 
-
-uint8 name[9],pass[9];
-
+uint8 name[9], pass[9];
 
 int main(void)
 {
 	Keypad_vidInit();
 	LCD_vid4BitInit();
 	USART_voidInitMaster();
+
 	LOG_voidInit();
+
+	if(curent_users_count == NON)
+	{
+		Print_LogInList();
+		uint8 user_input = 3, terminal_flag = 3;
+
+		while(1)
+		{
+			user_input = USART_uint8ReceiveData();
+			if((user_input == 1) || (user_input == 2))
+			{
+				terminal_flag = 1;
+				Keypad_vidOff();
+				break;
+			}
+
+			user_input = Keypad_u8CharStat();
+			if((user_input == 1) || (user_input == 2))
+			{
+				terminal_flag = 0;
+				break;
+			}
+		}
+
+		switch(user_input)
+		{
+			case 1 :
+				break;
+			case 2 :
+				break;
+		}
+
+	}
 
 	while(1)
 	{
-//		for (uint8 i=0;i<8;i++){
-//			name[i]=USART_uint8ReceiveData();
-//			USART_voidSendData(name[i]);
-//		}
-//		for (uint8 i=0;i<8;i++){
-//			pass[i]=USART_uint8ReceiveData();
-//			USART_voidSendData(pass[i]);
-//		}
 
-		LCD_vid4BitWriteCmd(LCD_CMD_CLEAR_DIS);
-		LCD_vid4BitGoto(0, 0);
 
-		EEPROM_voidReadStr(ADMIN_START_ADDRESS, name);
-		LCD_vid4BitWriteStr(name);
-		delay(500);
-
-		LCD_vid4BitGoto(1, 0);
-		EEPROM_voidReadStr(ADMIN_START_ADDRESS + 8, pass);
-		LCD_vid4BitWriteStr(pass);
-		delay(500);
 	}
 
 	return 0;

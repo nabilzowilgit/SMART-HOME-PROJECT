@@ -3,7 +3,8 @@
 
 #define NOTHING_PRESSED	0x00
 
-void Keypad_vidInit();
+void  Keypad_vidInit();
+void  Keypad_vidOff(void);
 uint8 Keypad_u8Stat();// for normal keypad (Patern)
 uint8 Keypad_u8CharStat();// multitap keypad
 
