@@ -29,24 +29,40 @@ int main(void)
 	USART_voidInitMaster();
 
 	LOG_voidInit();
-
+	curent_users_count=0;
 	if(curent_users_count == NON)
 	{
+		curent_users_count=1;
 		Print_LogInList();
 		uint8 user_input = 3, terminal_flag = 3;
 
 		while(1)
 		{
 			user_input = USART_uint8ReceiveData();
-			if((user_input == 1) || (user_input == 2))
+			USART_voidSendData(user_input);
+			if((user_input == '1') || (user_input == '2'))
 			{
 				terminal_flag = 1;
 				Keypad_vidOff();
+				switch (user_input){
+				case '1':
+					Print_TerLogin(name,pass);
+					if(LOG_u8CheckUser(name,pass)==VALID){
+						USART_voidSendStr("VALID");
+					}
+					else{
+						USART_voidSendStr("NOT_VALID");
+					}
+					break;
+				case '2':
+					Print_TerLogin(name,pass);
+					LOG_u8StoreUser(name,pass);
+				}
 				break;
 			}
 
 			user_input = Keypad_u8CharStat();
-			if((user_input == 1) || (user_input == 2))
+			if((user_input == '1') || (user_input == '2'))
 			{
 				terminal_flag = 0;
 				break;
