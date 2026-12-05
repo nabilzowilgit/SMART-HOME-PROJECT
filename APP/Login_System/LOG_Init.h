@@ -29,7 +29,7 @@ uint8 LOG_u8CheckUser (uint8 *user_name, uint8 *password);
 void  LOG_voidStoreAdmin(uint8 *user_name, uint8 *password);
 uint8 LOG_u8CheckAdmin(uint8 *user_name, uint8 *password);
 uint8 LOG_u8DeleteUser(uint8 *user_name, uint8 *password);
-
+void LOG_voidDeleteAllUsers(void);
 //uint8 LOG_StoreData(uint8 *name, uint8 *pass);// if given 64 then it's full
 //void  LOG_MoveData(uint8 from, uint8 to);
 //uint8 LOG_BlockNum(uint8 start);//give a number of block starting with a given block

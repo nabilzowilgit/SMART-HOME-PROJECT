@@ -23,121 +23,135 @@ void Print_LogInList(void)
 
 
 void Print_1thAdminReg(void){
-	USART_voidSendStr("WECOME TO YOUR NEW HOME");
+	USART_voidSendStr("WELCOME TO YOUR NEW HOME");
 	USART_voidSendData(NL);
-	LCD_vid4BitGoto(0, 0);
-	LCD_vid4BitWriteStr("WECOME TO YOUR NEW HOME");
-	LCD_vid4BitGoto(1, 0);
-
-
-}
-void Print_TerLogin(uint8 *name, uint8 *pass)
-{
-    uint8 i;
-    uint8 c;
-
-    /* ===================== USER NAME ===================== */
-    USART_voidSendStr((uint8 *)"USER NAME: ");
-    i = 0;
-
-    while(1)
-    {
-        c = USART_uint8ReceiveData();
-
-        if(c == '\r' || c == '\n')
-        {
-            if(i > 0) break;            /* Enter finishes */
-            continue;                   /* ignore empty line / leftover '\n' */
-        }
-
-        if(c == '\b' || c == 127)       /* Backspace */
-        {
-            if(i > 0)
-            {
-                i--;
-                USART_voidSendData('\b');
-                USART_voidSendData(' ');
-                USART_voidSendData('\b');
-            }
-            continue;                   /* at i == 0 do nothing */
-        }
-
-        if(i < 8)
-        {
-            name[i++] = c;
-            USART_voidSendData(c);      /* show the name */
-        }
-    }
-    while(i < 8) name[i++] = 0;         /* pad with zeros */
-
-    /* ===================== PASSWORD ===================== */
-    USART_voidSendStr((uint8 *)"\r\nPASSWORD: ");
-    i = 0;
-
-    while(1)
-    {
-        c = USART_uint8ReceiveData();
-
-        if(c == '\r' || c == '\n')
-        {
-            if(i > 0) break;
-            continue;
-        }
-
-        if(c == '\b' || c == 127)
-        {
-            if(i > 0)
-            {
-                i--;
-                USART_voidSendData('\b');
-                USART_voidSendData(' ');
-                USART_voidSendData('\b');
-            }
-            continue;
-        }
-
-        if(i < 8)
-        {
-            pass[i++] = c;
-            USART_voidSendData('*');    /* hide the password */
-        }
-    }
-    while(i < 8) pass[i++] = 0;
-
-    USART_voidSendStr((uint8 *)"\r\n");
+	USART_voidSendStr("1. REGISTER");
+	USART_voidSendData(NL);
 }
 
-//void Print_TerLogin(uint8 *name, uint8 *pass){
-//	USART_voidSendStr("USER NAME: ");
-//	for(uint8 i=0 ;i<8;){
-//		name[i]= USART_uint8ReceiveData();
-//		if(name[i]=='\b'){
-//			if(i>0){
-//				i--;
-//			}
-//			continue;
-//		}
-//		if(name[i]=='\r'){
-//			break;
-//		}
-//		USART_voidSendData(name[i]);
-//		i++;
-//	}
-//	USART_voidSendData(NL);
-//	USART_voidSendStr("PASSWORD: ");
-//	for(uint8 i=0 ;i<8;i++){
-//	pass[i]= USART_uint8ReceiveData();
-//	if(pass[i]=='\b'){
-//		i -= 2;
-//	    USART_voidSendData('\b');
-//	    USART_voidSendData(' ');
-//	    USART_voidSendData('\b');
-//		continue;
-//	}
-//	if(pass[i]=='\r'){
-//		break;
-//	}
-//	USART_voidSendData(pass[i]);
-//	}
-//}
+
+void Print_TerLogin(uint8 *name, uint8 *pass){
+	USART_voidSendStr("USER NAME: ");
+	uint8 i =0;
+	while(1){
+		name[i]= USART_uint8ReceiveData();
+		if(name[i]=='\b'){
+			if(i==0){
+				name[i]=0;
+				continue;
+			}
+			else{
+				USART_voidSendData(name[i]);
+				name[i]=0;
+				i--;
+				name[i]=0;
+				continue;
+			}
+		}
+		if(name[i]=='\r'){
+			name[i]=0;
+			break;
+		}
+		if(i<8){
+			USART_voidSendData(name[i]);
+			i++;
+		}
+
+	}
+	USART_voidSendData(NL);
+	USART_voidSendStr("PASSWORD: ");
+	i =0;
+		while(1){
+			name[i]= USART_uint8ReceiveData();
+			if(name[i]=='\b'){
+				if(i==0){
+					name[i]=0;
+					continue;
+				}
+				else{
+					USART_voidSendData(name[i]);
+					name[i]=0;
+					i--;
+					name[i]=0;
+					continue;
+				}
+			}
+			if(name[i]=='\r'){
+				name[1]=0;
+				break;
+			}
+			if(i<8){
+				USART_voidSendData('*');
+				i++;
+			}
+
+		}
+}
+
+void Print_KeypadLogin(uint8 *name, uint8 *pass){
+	LCD_vid4BitWriteCmd(LCD_CMD_CLEAR_DIS);
+	LCD_vid4BitGoto(0,0);
+	LCD_vid4BitWriteStr("USER NAME: ");
+	LCD_vid4BitGoto(1,0);
+	uint8 i =0;
+	while(1){
+			name[i]= Keypad_u8CharStat();
+			if(name[i]=='C'){
+				if(i==0){
+					name[1]=0;
+					continue;
+				}
+				else{
+					name[i]=0;
+					i--;
+					LCD_vid4BitGoto(1,i);
+					LCD_vid4BitWriteChar(' ');
+					LCD_vid4BitGoto(1,i);
+					name[i]=0;
+					continue;
+				}
+			}
+			if(name[i]=='='){
+				name[i]=0;
+				break;
+			}
+			if(i<8){
+				LCD_vid4BitWriteChar(name[i]);
+				i++;
+			}
+
+		}
+	LCD_vid4BitWriteCmd(LCD_CMD_CLEAR_DIS);
+	LCD_vid4BitGoto(0,0);
+	LCD_vid4BitWriteStr("PASSWORD: ");
+	LCD_vid4BitGoto(1,0);
+	i =0;
+		while(1){
+			name[i]= Keypad_u8CharStat();
+			if(name[i]=='C'){
+				if(i==0){
+					name[i]=0;
+					continue;
+				}
+				else{
+					name[i]=0;
+					i--;
+					LCD_vid4BitGoto(1,i);
+					LCD_vid4BitWriteChar(' ');
+					LCD_vid4BitGoto(1,i);
+					name[i]=0;
+					continue;
+				}
+			}
+			if(name[i]=='='){
+				name[1]=0;
+				break;
+			}
+			if(i<8){
+				LCD_vid4BitWriteChar('*');
+				i++;
+			}
+		}
+
+}
 

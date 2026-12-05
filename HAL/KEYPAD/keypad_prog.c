@@ -36,6 +36,14 @@ void Keypad_vidOff(void)
 	DIO_vidSetPinsVal(Key_Col_Pin, KEYPAD_NO_COL, LOW_PIN);
 }
 
+void  Keypad_vidOn(void){
+	DIO_vidSetPinsDir(Key_Row_Pin, KEYPAD_NO_ROW, OUTPUT_PIN);
+	DIO_vidSetPinsVal(Key_Row_Pin, KEYPAD_NO_ROW, HIGH_PIN);
+
+	DIO_vidSetPinsDir(Key_Col_Pin, KEYPAD_NO_COL, OUTPUT_PIN);
+	DIO_vidSetPinsVal(Key_Col_Pin, KEYPAD_NO_COL, HIGH_PIN);
+}
+
 uint8 Keypad_u8Stat(void)
 {
 	uint8 pressed_key = 0, i, y;

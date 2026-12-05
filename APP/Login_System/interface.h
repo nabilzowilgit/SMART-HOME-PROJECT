@@ -8,5 +8,6 @@
 void Print_LogInList(void);
 void Print_1thAdminReg(void);
 void Print_TerLogin(uint8 *name, uint8 *pass);
+void Print_KeypadLogin(uint8 *name, uint8 *pass);
 
 #endif

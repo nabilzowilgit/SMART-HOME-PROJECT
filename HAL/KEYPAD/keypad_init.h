@@ -5,6 +5,7 @@
 
 void  Keypad_vidInit();
 void  Keypad_vidOff(void);
+void  Keypad_vidOn(void);
 uint8 Keypad_u8Stat();// for normal keypad (Patern)
 uint8 Keypad_u8CharStat();// multitap keypad
 
