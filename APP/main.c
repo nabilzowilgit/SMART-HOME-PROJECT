@@ -1,141 +1,60 @@
 #include "../SERV/std_types.h"
-#include "../SERV/bit_math.h"
 
 #include "../MCAL/UART/UART_Init.h"
-#include "../MCAL/TIMER/TIMER2/Tim2_Init.h"
-#include "../MCAL/EEPROM/EEPROM_init.h"
-
 #include "../HAL/LCD/lcd_Init.h"
-#include "../HAL/LM35/LM35_init.h"
-#include "../HAL/SERVO/SERVO_init.h"
-#include "../HAL/LEDS/LEDS_init.h"
-#include "../HAL/DIMMER/DIMMER_Lamp.h"
 #include "../HAL/KEYPAD/keypad_init.h"
 
+#include "Config/app_config.h"
 #include "Login_System/LOG_Init.h"
-#include "Login_System/interface.h"
+#include "Devices/devices.h"
+#include "System/system.h"
+#include "Remote/remote.h"
+#include "Local/local.h"
+#include "UI/ui.h"
 
-#define F_CPU 16000000UL
-#include <util/delay.h>
+static void APP_voidAutoAC(void)
+{
+	uint8 result = DEV_u8UpdateTemperature();
 
-#define delay(x)	(_delay_ms(x));
-
-uint8 name[9], pass[9];
-uint8 loged_user =0, loged_admin=0;
-uint8 login_tries =3;
+	if(result & DEV_AC_CHANGED)
+	{
+		REM_voidNotifyBegin();
+		UI_voidPrintP(TXT("[AUTO] Temperature "));
+		UI_voidPrintNum(DEV_u8GetTemp());
+		UI_voidPrintP(DEV_u8GetAC() ? TXT(" C -> AC is ON") : TXT(" C -> AC is OFF"));
+		REM_voidNotifyEnd();
+	}
+}
 
 int main(void)
 {
-	Keypad_vidInit();
+	uint16 last_temp_read;
+
 	LCD_vid4BitInit();
+	Keypad_vidInit();
 	USART_voidInitMaster();
+	DEV_voidInit();
+	SYS_voidInit();
+
+	UI_voidLcdShowP(TXT("   SMART HOME"), TXT("  Starting..."));
 
 	LOG_voidInit();
-	uint8 user_input = 0;
-	if(curent_users_count == NON){
-		Print_1thAdminReg();
-		while(1){
-			user_input = USART_uint8ReceiveData();
-			switch (user_input){
-				case '1':
-					USART_voidSendData('\f');
-					Print_TerLogin(name,pass);
-					LOG_voidStoreAdmin(name,pass);
-					break;
-				default:
-					USART_voidSendStr("wrong number");
-					USART_voidSendData('\r');
-					continue;
-			}
-			break;
-		}
-	}
 
-	while(1){
-		while(1){
-			Keypad_vidOn();
-			USART_voidOn();
-			Print_LogInList();
-			user_input =0;
-			user_input = USART_uint8ReceiveData();
-			if(user_input){
-				Keypad_vidOff();
-				switch (user_input){
-					case '1':
-						USART_voidSendData('\f');
-						Print_TerLogin(name,pass);
-						if(LOG_u8CheckUser(name,pass)==VALID){
-							loged_user=1;
-						}
-						else if(LOG_u8CheckAdmin(name,pass)){
-							loged_admin=1;
-						}
-						else{
-							USART_voidSendStr("WRONG user name or password");
-							USART_voidSendData('\r');
-							USART_voidSendStr("remaining tries: ");
-							login_tries--;
-							USART_voidSendData(login_tries);
-							USART_voidSendData('\r');
-							USART_voidSendData('\r');
-							continue;
-						}
-						break;
-					case '2':
-						if(curent_users_count<USERS_LIMIT){
-							USART_voidSendData('\f');
-							Print_TerLogin(name,pass);
-							LOG_u8StoreUser(name,pass);
-						}
-						else{
-							USART_voidSendStr("USERS LIMIT REACHED");
-							continue;
-						}
-						break;
-					default:
-						USART_voidSendStr("wrong number");
-						USART_voidSendData('\r');
-						USART_voidSendData('\r');
-						continue;
-				}
-				break;
-			}
-			user_input = Keypad_u8Stat();
-			if(user_input){
-				USART_voidOff();
-				switch (user_input){
-					case '1':
-						USART_voidSendData('\f');
-						Print_TerLogin(name,pass);
-						if(LOG_u8CheckUser(name,pass)==VALID){
-							loged_user=1;
-						}
-						else if(LOG_u8CheckAdmin(name,pass)){
-							loged_admin=1;
-						}
-						else{
-							USART_voidSendStr("WRONG user name or password");
-							USART_voidSendData('\r');
-							USART_voidSendStr("remaining tries: ");
-							login_tries--;
-							USART_voidSendData(login_tries);
-							USART_voidSendData('\r');
-							USART_voidSendData('\r');
-							continue;
-						}
-							break;
-					case '2':
-						USART_voidSendData('\f');
-						Print_TerLogin(name,pass);
-						LOG_u8StoreUser(name,pass);
-						break;
-					default:
-						USART_voidSendStr("wrong number");
-						USART_voidSendData('\r');
-						continue;
-				}
-				break;
-			}
+	DEV_u8UpdateTemperature();
+	last_temp_read = SYS_u16Ticks();
+
+	REM_voidInit();
+	LOC_voidInit();
+
+	while(1)
+	{
+		REM_voidTask();
+		LOC_voidTask();
+
+		if(SYS_u16Elapsed(last_temp_read) >= CFG_TEMP_PERIOD)
+		{
+			last_temp_read = SYS_u16Ticks();
+			APP_voidAutoAC();
 		}
 	}
 

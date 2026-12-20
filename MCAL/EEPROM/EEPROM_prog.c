@@ -123,7 +123,16 @@ void EEPROM_voidReadyInterruptOff()
 	CLEAR_BIT(EECR_R, EECR_EERIE);
 }
 
+void (*EEPROM_ISR_FUN)(void) = NULL;
+
 ISR(EEPROM_VECTOR17)
 {
-	EEPROM_ISR_FUN();
+	if(EEPROM_ISR_FUN != NULL)
+	{
+		EEPROM_ISR_FUN();
+	}
+	else
+	{
+		EEPROM_voidReadyInterruptOff();
+	}
 }

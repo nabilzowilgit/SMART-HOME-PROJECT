@@ -8,14 +8,23 @@
 #include "Tim2_Conf.h"
 #include "Tim2_Init.h"
 
+void (*TMR2_OVF_FUN)(void)  = NULL;
+void (*TMR2_COMP_FUN)(void) = NULL;
+
 ISR(TMR2_OVF_VECTOR5)
 {
-	TMR2_OVF_FUN();
+	if(TMR2_OVF_FUN != NULL)
+	{
+		TMR2_OVF_FUN();
+	}
 }
 
 ISR(TMR2_COMP_VECTOR4)
 {
-	TMR2_COMP_FUN();
+	if(TMR2_COMP_FUN != NULL)
+	{
+		TMR2_COMP_FUN();
+	}
 }
 
 void TMR2_voidInit()
@@ -83,8 +92,9 @@ void TMR2_voidAsynchSwitch(uint8 uint8copy_asynch_select)
 {
 	switch(uint8copy_asynch_select)
 	{
-		case CLOCK_NORMAL :	/* NOTHING TO DO */
-		case CLOCK_ASYNCH : /* NOTHING TO DO */
+		case CLOCK_NORMAL :
+		case CLOCK_ASYNCH :
+			break;
 
 		default : return;   /* INVALID INPUT */
 	}
@@ -109,9 +119,7 @@ safe procedure for switching clock source is: */
 			  GET_BIT(ASSR_R, ASSR_TCR2UB));
 	}
 
-//	5. Clear the Timer/Counter2 Interrupt Flags.
-	CLEAR_BIT(TIMSK_R, TIMSK_TOIE2);
-	CLEAR_BIT(TIMSK_R, TIMSK_OCIE2);
+	TIFR_R = (1 << TIFR_OCF2) | (1 << TIFR_TOV2);
 //	6. Enable interrupts, if needed
 	TMR2_voidOVFInterruptOn();
 	TMR2_voidCompMatchInterruptOn();

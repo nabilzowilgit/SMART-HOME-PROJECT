@@ -2,28 +2,23 @@
 #include "../../SERV/bit_math.h"
 
 #include "../../MCAL/ADC/ADC_init.h"
-#include "../LCD/lcd_Init.h"
 
 #include "LM35_init.h"
 
-void LM35_voidInit()
+void LM35_voidInit(void)
 {
-	ADC_ISR_FUN = LM35_voidGetTemp;
-
 	ADC_voidInit();
 }
 
-void LM35_voidStart(void)
+uint8 LM35_u8ReadTemp(void)
 {
-	ADC_voidStartConversion(LM35_CHANNEL);
+	uint32 adc = ADC_u16ReadBlocking(LM35_CHANNEL);
+	uint32 mv  = (adc * LM35_VREF_MV) / LM35_ADC_STEPS;
+
+	return (uint8)(mv / LM35_MV_PER_DEGREE);
 }
 
-void LM35_Stop(void)
+void LM35_voidStop(void)
 {
 	ADC_voidSwitchOff();
-}
-
-void LM35_voidGetTemp(void)
-{
-	LCD_vid4BitWriteInt(ADC_u16RetrunResult(LM35_CHANNEL) / LM35_CONVETION_RATIO);
 }

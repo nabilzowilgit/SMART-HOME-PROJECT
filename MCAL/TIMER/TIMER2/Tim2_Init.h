@@ -20,7 +20,7 @@ void TMR2_voidWriteTCNT2(uint8 u8copy_top_value);
 
 void TMR2_voidAsynchSwitch(uint8 u8copy_asynch_select);
 
-void (*TMR2_OVF_FUN)(void);
-void (*TMR2_COMP_FUN)(void);
+extern void (*TMR2_OVF_FUN)(void);
+extern void (*TMR2_COMP_FUN)(void);
 
 #endif

@@ -8,12 +8,14 @@
 #include "ADC_config.h"
 #include "ADC_init.h"
 
-#define F_CPU 16000000UL
-#include <util/delay.h>
+void (*ADC_ISR_FUN)(void) = NULL;
 
 ISR(ADC_VECTOR16)
 {
-    ADC_ISR_FUN();
+	if(ADC_ISR_FUN != NULL)
+	{
+		ADC_ISR_FUN();
+	}
 }
 
 void ADC_voidInit()
@@ -24,7 +26,6 @@ void ADC_voidInit()
 
 	PRESCALAR_SELECT(DIVISION_FACTOR);
 
-	ADC_voidInterruptOn();
 	ADC_voidSwitchOn();
 }
 
@@ -68,6 +69,16 @@ uint16 ADC_u16RetrunResult(uint8 uint8copy_channel)//POOLING TILL INTERUPT FLAG
 //	ADC_voidStartConversion(u8copy_channel);
 //	while((GET_BIT(ADCSRA_R, ADCSRA_ADSC)));//START CONVERION BIT
 //	while(!GET_BIT(ADCSRA_R, ADCSRA_ADIF));//INT FLAG BIT
+
+	return ADCL_R;
+}
+
+uint16 ADC_u16ReadBlocking(uint8 u8copy_channel)
+{
+	ADC_voidChannelSel(u8copy_channel);
+	SET_BIT(ADCSRA_R, ADCSRA_ADSC);
+	while(GET_BIT(ADCSRA_R, ADCSRA_ADSC));
+	SET_BIT(ADCSRA_R, ADCSRA_ADIF);
 
 	return ADCL_R;
 }

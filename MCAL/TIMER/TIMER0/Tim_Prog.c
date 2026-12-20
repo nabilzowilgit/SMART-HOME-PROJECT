@@ -45,7 +45,7 @@ void TIM0_OVRInterruptEnable(void){
 void TIM0_OVRInterruptDisable(void){
 	CLEAR_BIT(TIMSK,TIMSK_TOIE0);
 }
-void TIM00_vidCOMPInterruptEnable(void){
+void TIM0_vidCOMPInterruptEnable(void){
 	SET_BIT(SREG,SREG_GIE);
 	SET_BIT(TIMSK,TIMSK_OCIE0);
 }

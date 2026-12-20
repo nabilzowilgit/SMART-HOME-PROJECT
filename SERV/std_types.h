@@ -1,7 +1,9 @@
 #ifndef STD_TYPES_H_
 #define STD_TYPES_H_
 
-#define NULL 0x00
+#ifndef NULL
+#define NULL ((void *)0)
+#endif
 
 typedef signed char sint8;
 typedef unsigned char uint8;

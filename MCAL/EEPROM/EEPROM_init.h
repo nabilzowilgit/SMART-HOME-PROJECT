@@ -3,7 +3,7 @@
 
 #define STRING_LIMIT	0x08
 
-void (*EEPROM_ISR_FUN)(void);
+extern void (*EEPROM_ISR_FUN)(void);
 
 //void EEPROM_voidInit(); // not needed
 void  EEPROM_voidStoreChar(uint16 address, uint8 data);

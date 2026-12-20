@@ -1,7 +1,9 @@
 #ifndef HAL_ADC_ADC_INIT_H_
 #define HAL_ADC_ADC_INIT_H_
 
-void (*ADC_ISR_FUN)(void);
+#include "../../SERV/std_types.h"
+
+extern void (*ADC_ISR_FUN)(void);
 
 typedef enum
 {
@@ -58,7 +60,8 @@ void ADC_voidInterruptOn();
 void ADC_voidInterruptOff();
 
 void ADC_voidStartConversion(uint8 u8copy_channel);//ACTION HAPPENS WHEN INTERRUPT OCCURS
-uint16  ADC_u16RetrunResult(uint8 u8copy_channel);//POOLING TILL INTERUPT FLAG
+uint16  ADC_u16RetrunResult(uint8 u8copy_channel);
+uint16  ADC_u16ReadBlocking(uint8 u8copy_channel);
 
 void ADC_voidAutoTrigerOn();
 void ADC_voidAutoTrigerOff();

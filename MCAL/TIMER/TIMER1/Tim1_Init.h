@@ -75,6 +75,11 @@
 
 
 
+extern void (*TIM1_OVF_FUN)(void);
+extern void (*TIM1_COMPA_FUN)(void);
+extern void (*TIM1_COMPB_FUN)(void);
+extern void (*TIM1_CAPT_FUN)(void);
+
 void TIM1_init();
 
 

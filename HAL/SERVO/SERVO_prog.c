@@ -1,4 +1,4 @@
-#include "../../MCAL/TIMER/TIMER1/Tim1_init.h"
+#include "../../MCAL/TIMER/TIMER1/Tim1_Init.h"
 #include "SERVO_init.h"
 
 
@@ -9,6 +9,8 @@ void SERVO_Init(void){
 }
 
 void SERVO_MoveTo(uint8 deg){
+	if(deg > 180) deg = 180;
+
 	//0def == 2000 , 180 == 4000
 
 	TIM1_WriteOCRA((uint16)(((uint32)deg * 2000UL) / 180UL) + 2000);

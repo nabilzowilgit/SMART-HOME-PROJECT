@@ -1,6 +1,8 @@
 #ifndef HALL_LCD_LCD_INIT_H_
 #define HALL_LCD_LCD_INIT_H_
 
+#include "../../SERV/std_types.h"
+
 
 
 

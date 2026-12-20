@@ -16,7 +16,7 @@
 #define INIT_TIMER1_COMPB_OUT_MODE   START_CLEAR_COMPB
 
 /**********-------Select Pin-----------************/
-#define INIT_TIMER1_SELECTION_OUTPUT    TIEMR1_OC1A_OC1B_SEL
+#define INIT_TIMER1_SELECTION_OUTPUT    TIEMR1_OC1A_SEL
 
 
 #endif /* MCAL_TIMER1_TIMER1_CONFIG_H_ */

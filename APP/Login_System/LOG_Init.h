@@ -3,37 +3,39 @@
 
 #include "../../SERV/std_types.h"
 
-#define NON 			0
-#define VALID			1
-#define NOT_VALID		0
-#define EMPTY			0xFF // DEFAULT VALUE FOR AN EMPTY ADDRESS
+#define LOG_LETTERS_LIMIT		8
+#define LOG_USERS_LIMIT			3
+#define LOG_RECORD_SIZE			(2 * LOG_LETTERS_LIMIT)
 
-#define USERS_LIMIT			3
-#define LETTERS_LIMIT		8
-#define USER_RECORD_SIZE	(2 * LETTERS_LIMIT)
+#define LOG_SIGNATURE_ADDRESS	0x00
+#define LOG_SIGNATURE			0xA5
+#define LOG_ADMIN_ADDRESS		0x10
+#define LOG_REMOTE_ADDRESS		0x20
+#define LOG_KEYPAD_ADDRESS		0x60
 
-#define ADMIN_START_ADDRESS		0x00
-#define USERS_START_ADDRESS		0x10	//TO 0x10 AS THE LIMIT IS ONLY 3 USERS
+#define LOG_EMPTY				0xFF
 
-uint8 	curent_users_count;	//STORED AT THE EEPROM IN ADDRESS 0x40
-#define CURRENT_USERS_COUNT_ADDRESS		0x40
+#define LOG_REMOTE				0
+#define LOG_KEYPAD				1
 
-uint8 	empty_user_address;
+#define LOG_NOT_VALID			0
+#define LOG_VALID				1
+#define LOG_OK					1
+#define LOG_FULL				2
+#define LOG_EXISTS				3
+#define LOG_INVALID				4
+#define LOG_NOT_FOUND			5
 
-#define USER_ADDRESS(slot)   (USERS_START_ADDRESS + ((slot) * USER_RECORD_SIZE))
+void  LOG_voidInit(void);
 
-void  LOG_voidInit();
-uint8 LOG_u8StoreUser (uint8 *user_name, uint8 *password);
-uint8 LOG_u8CheckUser (uint8 *user_name, uint8 *password);
-
-void  LOG_voidStoreAdmin(uint8 *user_name, uint8 *password);
 uint8 LOG_u8CheckAdmin(uint8 *user_name, uint8 *password);
-uint8 LOG_u8DeleteUser(uint8 *user_name, uint8 *password);
-void LOG_voidDeleteAllUsers(void);
-//uint8 LOG_StoreData(uint8 *name, uint8 *pass);// if given 64 then it's full
-//void  LOG_MoveData(uint8 from, uint8 to);
-//uint8 LOG_BlockNum(uint8 start);//give a number of block starting with a given block
-//void  LOG_DELdata(uint8 *name, uint8 *pass);
-//uint8 LOG_CheckData(uint8 *name, uint8 *pass);// give the block of the given data +1 and 0 mean NOT FOUND
+uint8 LOG_u8CheckUser (uint8 type, uint8 *user_name, uint8 *password);
+
+uint8 LOG_u8AddUser   (uint8 type, uint8 *user_name, uint8 *password);
+uint8 LOG_u8DeleteUser(uint8 type, uint8 *user_name);
+void  LOG_voidDeleteAllUsers(uint8 type);
+
+uint8 LOG_u8UsersCount(uint8 type);
+uint8 LOG_u8GetUserName(uint8 type, uint8 slot, uint8 *user_name);
 
 #endif

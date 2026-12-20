@@ -4,7 +4,9 @@
 #include "lcd_conf.h"
 #include "lcd_Init.h"
 
+#ifndef F_CPU
 #define F_CPU 16000000UL
+#endif
 #include <util/delay.h>
 
 

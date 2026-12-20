@@ -8,7 +8,6 @@
 
 #include "../../MCAL/TIMER/TIMER2/Tim2_Init.h"
 
-#include <util/delay.h>
 
 volatile uint16 timer_counter = 0;
 
@@ -37,7 +36,7 @@ void Keypad_vidOff(void)
 }
 
 void  Keypad_vidOn(void){
-	DIO_vidSetPinsDir(Key_Row_Pin, KEYPAD_NO_ROW, OUTPUT_PIN);
+	DIO_vidSetPinsDir(Key_Row_Pin, KEYPAD_NO_ROW, INPUT_PIN);
 	DIO_vidSetPinsVal(Key_Row_Pin, KEYPAD_NO_ROW, HIGH_PIN);
 
 	DIO_vidSetPinsDir(Key_Col_Pin, KEYPAD_NO_COL, OUTPUT_PIN);
@@ -98,7 +97,7 @@ uint8 Keypad_u8CharStat(void)
 
 			TMR2_voidStop();
 			timer_counter = 0;
-			return table[pressed_key - TABLE_ROW_SHIFT][TABLE_COL + char_counter];
+			return table[(pressed_key - TABLE_ROW_SHIFT) + 1][char_counter % TABLE_COL];
 		}
 		else // one of the special characters was pressed
 		{

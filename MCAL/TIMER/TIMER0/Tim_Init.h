@@ -42,11 +42,11 @@ void TIM0_ChangeMODE(uint8 mode);
 void TIM0_ChangeOC(uint8 func);
 
 void TIM0_OVRInterruptEnable(void);
-void TIM_vidOVRInterruptDisable(void);
+void TIM0_OVRInterruptDisable(void);
 
 
 void TIM0_vidCOMPInterruptEnable(void);
-void TIM_vidCOMPInterruptDisable(void);
+void TIM0_vidCOMPInterruptDisable(void);
 
 
 

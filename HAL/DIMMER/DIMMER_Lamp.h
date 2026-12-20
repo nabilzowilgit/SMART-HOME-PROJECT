@@ -1,8 +1,7 @@
 #ifndef HALL_DIMMER_LAMP_DIMMER_LAMP_H_
 #define HALL_DIMMER_LAMP_DIMMER_LAMP_H_
 
-
-#include "../../Serv/STD_TYPES.h"
+#include "../../SERV/std_types.h"
 
 void DIMlAMP_Init(void);
 

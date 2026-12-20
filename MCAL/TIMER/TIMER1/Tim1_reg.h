@@ -7,6 +7,11 @@
 
 
 
+#define TIM1_CAPT_VECTOR6     __vector_6
+#define TIM1_COMPA_VECTOR7    __vector_7
+#define TIM1_COMPB_VECTOR8    __vector_8
+#define TIM1_OVF_VECTOR9      __vector_9
+
 #define TCCR1A_ADDRESS  (0x4F)
 #define TCCR1B_ADDRESS  (0x4E)
 #define TCNT1H_ADDRESS  (0x4D)
